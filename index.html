@@ -1,0 +1,1401 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>個人作品集 | 影音行銷與視覺創作</title>
+  <meta name="description" content="影音企劃、影片剪輯、2D與3D美術、攝影及數位內容創作個人作品集。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       01. 全域設定與配色
+    ========================================= */
+
+    :root {
+      --bg: #17191D;
+      --surface: #22252A;
+      --surface2: #292D33;
+      --text: #F5F3ED;
+      --muted: #A5A7AC;
+      --accent: #E5A65A;
+      --border: rgba(255,255,255,0.10);
+      --nav-bg: rgba(23,25,29,0.90);
+      --shadow: rgba(0,0,0,0.25);
+    }
+
+    body.light-mode {
+      --bg: #F4F2EC;
+      --surface: #FFFFFF;
+      --surface2: #EAE7DF;
+      --text: #24262B;
+      --muted: #70737A;
+      --accent: #B97932;
+      --border: rgba(0,0,0,0.10);
+      --nav-bg: rgba(244,242,236,0.92);
+      --shadow: rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.3;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    .accent {
+      color: var(--accent);
+    }
+
+    /* =========================================
+       02. 導覽列
+    ========================================= */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1120px, 90%);
+      margin: auto;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .theme-btn, .menu-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* =========================================
+       03. Hero 首頁 Banner
+    ========================================= */
+
+    .hero {
+      min-height: 750px;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(229,166,90,0.12), transparent 70%);
+      right: -100px;
+      top: 80px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 7px 16px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -2px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 16px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 27px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #17191D;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(229,166,90,0.2);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      margin-top: 85px;
+      display: flex;
+      gap: 55px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 25px;
+      color: var(--accent);
+    }
+
+    .hero-stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* =========================================
+       04. About Me 關於我
+    ========================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: start;
+      margin-top: 45px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .about-highlight {
+      border-left: 3px solid var(--accent);
+      padding: 15px 20px;
+      background: var(--surface);
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .skill-group {
+      margin-bottom: 28px;
+    }
+
+    .skill-group h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-badge {
+      background: var(--surface2);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 4px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+
+    /* =========================================
+       05. Video Projects 影音作品
+    ========================================= */
+
+    .video-section {
+      background: var(--surface);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 45px;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px var(--shadow);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      inset: 0;
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-info h3 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .project-info p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(229,166,90,0.10);
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    /* =========================================
+       06. Gallery 美術與攝影作品
+    ========================================= */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-image {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface2);
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-info {
+      padding: 18px 20px;
+    }
+
+    .gallery-info h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .gallery-info p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       07. Lightbox 放大圖片
+    ========================================= */
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      background: rgba(0,0,0,0.94);
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: white;
+      font-size: 38px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* =========================================
+       08. Contact 聯絡方式
+    ========================================= */
+
+    .contact-section {
+      background: var(--surface);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 45px;
+    }
+
+    .contact-text {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .contact-item {
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .contact-item span {
+      color: var(--accent);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 4px;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .contact-form button {
+      border: none;
+      width: fit-content;
+    }
+
+    /* =========================================
+       09. Footer 頁尾
+    ========================================= */
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================
+       10. 滾動進場動畫
+    ========================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       11. RWD 手機與平板
+    ========================================= */
+
+    @media (max-width: 768px) {
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .nav-inner {
+        height: 65px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        padding: 25px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 150px 0 70px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero-bottom {
+        margin-top: 55px;
+        gap: 30px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .project-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-stat strong {
+        font-size: 21px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       NAVBAR 導覽列
+  ========================================= -->
+
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <a href="#home" class="logo">
+        PORT<span>FOLIO.</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">首頁</a></li>
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#projects">影音作品</a></li>
+        <li><a href="#gallery">美術作品</a></li>
+        <li><a href="#contact">聯絡方式</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeToggle"
+          aria-label="切換深淺色主題">☀</button>
+
+        <button class="menu-btn" id="menuToggle"
+          aria-label="開啟選單">☰</button>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- =========================================
+       HERO 首頁
+  ========================================= -->
+
+  <section class="hero" id="home">
+    <div class="container">
+
+      <div class="hero-content reveal">
+
+        <div class="hero-tag">
+          CREATIVE PORTFOLIO / 2026
+        </div>
+
+        <!-- 修改成自己的名字 -->
+        <h1>
+          影音行銷與<br>
+          <span>視覺創作者</span><br>
+          | 你的名字
+        </h1>
+
+        <p>
+          從創意企劃、影音剪輯到視覺設計，
+          透過影像與美術的結合，將想法轉化為具有感染力的數位內容。
+          持續探索視覺創作的可能性，讓每一份作品都能傳達獨特價值。
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            觀看作品 ↗
+          </a>
+
+          <a href="#contact" class="btn btn-outline">
+            聯繫我 →
+          </a>
+        </div>
+
+        <div class="hero-bottom">
+
+          <div class="hero-stat">
+            <strong>VIDEO</strong>
+            <span>影音企劃與剪輯</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>2D / 3D</strong>
+            <span>視覺與美術創作</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>DESIGN</strong>
+            <span>平面與數位設計</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       ABOUT ME 關於我
+  ========================================= -->
+
+  <section class="section" id="about">
+    <div class="container">
+
+      <div class="section-label">ABOUT ME</div>
+      <h2 class="section-title">關於<span class="accent">我</span></h2>
+
+      <p class="section-desc">
+        用創意思考，用影像說故事，用設計創造價值。
+      </p>
+
+      <div class="about-grid">
+
+        <div class="about-text reveal">
+
+          <p>
+            我是一位對影像創作與視覺設計充滿熱情的創作者，
+            完成影音行銷相關培訓後，持續累積影音企劃、
+            影片剪輯及數位內容製作能力。
+          </p>
+
+          <p>
+            除了影音製作，也具備 2D、3D 美術、
+            攝影與視覺後製的創作經驗。
+            希望結合美術能力與影音行銷思維，
+            製作兼具視覺品質與傳播效果的作品。
+          </p>
+
+          <p>
+            目前期待投入影音企劃、影片剪輯、
+            社群影音營運及視覺設計相關工作，
+            在實務專案中持續學習與成長。
+          </p>
+
+          <div class="about-highlight">
+            <strong>我的創作理念</strong><br>
+            不只是完成一支影片，而是讓每一個畫面都有它存在的意義。
+          </div>
+
+        </div>
+
+
+        <div class="reveal">
+
+          <div class="skill-group">
+            <h3>影音製作能力</h3>
+            <div class="skill-list">
+              <span class="skill-badge">影片剪輯</span>
+              <span class="skill-badge">影音企劃</span>
+              <span class="skill-badge">腳本撰寫</span>
+              <span class="skill-badge">分鏡設計</span>
+              <span class="skill-badge">影片後製</span>
+              <span class="skill-badge">社群影音</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>視覺設計能力</h3>
+            <div class="skill-list">
+              <span class="skill-badge">2D 美術</span>
+              <span class="skill-badge">3D 美術</span>
+              <span class="skill-badge">攝影</span>
+              <span class="skill-badge">影像後製</span>
+              <span class="skill-badge">平面設計</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>軟體技能</h3>
+            <div class="skill-list">
+              <span class="skill-badge">Adobe Premiere Pro</span>
+              <span class="skill-badge">Photoshop</span>
+              <span class="skill-badge">Illustrator</span>
+              <span class="skill-badge">After Effects</span>
+              <span class="skill-badge">Blender</span>
+              <span class="skill-badge">Unity</span>
+              <span class="skill-badge">Final Cut Pro</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       VIDEO PROJECTS 影音作品集
+  ========================================= -->
+
+  <section class="section video-section" id="projects">
+
+    <div class="container">
+
+      <div class="section-label">VIDEO PROJECTS</div>
+      <h2 class="section-title">影音<span class="accent">作品集</span></h2>
+
+      <p class="section-desc">
+        從創意發想到影片剪輯，透過影像呈現故事與創作理念。
+      </p>
+
+      <div class="project-grid">
+
+        <!-- 作品 01 -->
+        <article class="project-card reveal">
+
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/4GAFDaQ9oOw"
+              title="影音作品 01"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-info">
+
+            <h3>影音創作作品 01</h3>
+
+            <p>
+              展示影片剪輯、影像節奏與視覺呈現能力。
+              可在此補充作品的企劃理念與製作過程。
+            </p>
+
+            <div class="tags">
+              <span class="tag">Video Editing</span>
+              <span class="tag">Premiere Pro</span>
+              <span class="tag">Creative</span>
+            </div>
+
+          </div>
+        </article>
+
+
+        <!-- 作品 02 -->
+        <article class="project-card reveal">
+
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/4uAgvgiLbdI"
+              title="影音作品 02"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-info">
+
+            <h3>影音創作作品 02</h3>
+
+            <p>
+              展示影音製作與後製能力，
+              可在此介紹作品的主題、製作分工及使用技術。
+            </p>
+
+            <div class="tags">
+              <span class="tag">Video Production</span>
+              <span class="tag">Editing</span>
+              <span class="tag">Storytelling</span>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       GALLERY 平面、2D、3D、攝影作品
+  ========================================= -->
+
+  <section class="section" id="gallery">
+
+    <div class="container">
+
+      <div class="section-label">VISUAL PORTFOLIO</div>
+      <h2 class="section-title">美術與<span class="accent">攝影作品</span></h2>
+
+      <p class="section-desc">
+        收錄個人視覺創作、2D 美術、3D 場景與攝影作品。
+        點擊圖片即可放大檢視。
+      </p>
+
+      <div class="gallery-grid">
+
+        <!-- 圖片 01 -->
+        <article class="gallery-item reveal"
+          data-image="images/01.jpg">
+
+          <div class="gallery-image">
+            <img src="images/01.jpg"
+              alt="2D美術創作作品01"
+              loading="lazy">
+          </div>
+
+          <div class="gallery-info">
+            <h3>Visual Design / 01</h3>
+            <p>2D 美術設計與視覺創作</p>
+          </div>
+
+        </article>
+
+
+        <!-- 圖片 02 -->
+        <article class="gallery-item reveal"
+          data-image="images/02.jpg">
+
+          <div class="gallery-image">
+            <img src="images/02.jpg"
+              alt="3D美術創作作品02"
+              loading="lazy">
+          </div>
+
+          <div class="gallery-info">
+            <h3>3D Art / 02</h3>
+            <p>3D 場景美術與空間設計</p>
+          </div>
+
+        </article>
+
+
+        <!-- 圖片 03 -->
+        <article class="gallery-item reveal"
+          data-image="images/03.jpg">
+
+          <div class="gallery-image">
+            <img src="images/03.jpg"
+              alt="攝影創作作品03"
+              loading="lazy">
+          </div>
+
+          <div class="gallery-info">
+            <h3>Photography / 03</h3>
+            <p>攝影構圖與光影呈現</p>
+          </div>
+
+        </article>
+
+
+        <!-- 圖片 04 -->
+        <article class="gallery-item reveal"
+          data-image="images/04.jpg">
+
+          <div class="gallery-image">
+            <img src="images/04.jpg"
+              alt="視覺設計創作作品04"
+              loading="lazy">
+          </div>
+
+          <div class="gallery-info">
+            <h3>Creative Design / 04</h3>
+            <p>個人創意美術與視覺表現</p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================
+       LIGHTBOX 圖片放大視窗
+  ========================================= -->
+
+  <div class="lightbox" id="lightbox"
+    role="dialog" aria-modal="true"
+    aria-label="圖片放大檢視">
+
+    <button class="lightbox-close"
+      id="lightboxClose"
+      aria-label="關閉圖片">×</button>
+
+    <img src="" alt="放大作品圖片" id="lightboxImage">
+
+  </div>
+
+
+  <!-- =========================================
+       CONTACT 聯絡我
+  ========================================= -->
+
+  <section class="section contact-section" id="contact">
+
+    <div class="container">
+
+      <div class="section-label">GET IN TOUCH</div>
+      <h2 class="section-title">期待與你<span class="accent">合作</span></h2>
+
+      <p class="section-desc">
+        如果你正在尋找影音企劃、影片剪輯或視覺創作人才，
+        歡迎與我聯繫，期待有機會一起創造精彩作品。
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="reveal">
+
+          <p class="contact-text">
+            歡迎透過以下方式聯絡我，
+            無論是工作機會、專案合作或創意交流，
+            我都非常樂意認識你。
+          </p>
+
+          <!-- 請替換為自己的聯絡資訊 -->
+
+          <div class="contact-item">
+            <span>EMAIL</span>
+            <a href="mailto:yourname@email.com">
+              yourname@email.com
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span>PHONE</span>
+            <a href="tel:+886912345678">
+              +886 912 345 678
+            </a>
+          </div>
+
+          <div class="contact-item">
+            <span>LOCATION</span>
+            <p>TAIWAN</p>
+          </div>
+
+          <div class="social-links">
+
+            <a href="https://www.linkedin.com/"
+              target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+            <a href="https://www.youtube.com/"
+              target="_blank" rel="noopener noreferrer">
+              YouTube ↗
+            </a>
+
+            <a href="https://github.com/"
+              target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!--
+          此表單使用 mailto 開啟使用者的電子郵件軟體。
+          若需要真正的線上表單送出功能，需串接後端或表單服務。
+        -->
+
+        <form class="contact-form reveal" id="contactForm">
+
+          <input type="text"
+            id="senderName"
+            placeholder="你的姓名"
+            required>
+
+          <input type="email"
+            id="senderEmail"
+            placeholder="你的電子郵件"
+            required>
+
+          <input type="text"
+            id="senderSubject"
+            placeholder="聯絡主旨">
+
+          <textarea id="senderMessage"
+            placeholder="請輸入你的訊息..."
+            required></textarea>
+
+          <button type="submit" class="btn btn-primary">
+            發送訊息 →
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       FOOTER 頁尾
+  ========================================= -->
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 YOUR NAME. All Rights Reserved.
+      </p>
+      <p>
+        Designed & Developed with Creativity.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- =========================================
+       JAVASCRIPT 互動功能
+  ========================================= -->
+
+  <script>
+
+    // -----------------------------------------
+    // 1. 手機版導覽選單
+    // -----------------------------------------
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // 點擊導覽項目後自動收起選單
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+
+    // -----------------------------------------
+    // 2. 深色 / 淺色模式切換
+    // -----------------------------------------
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+
+      document.body.classList.toggle("light-mode");
+
+      const isLight =
+        document.body.classList.contains("light-mode");
+
+      themeToggle.textContent = isLight ? "☾" : "☀";
+
+    });
+
+
+    // -----------------------------------------
+    // 3. 滾動進場動畫
+    // -----------------------------------------
+
+    const observer = new IntersectionObserver((entries) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+
+    // -----------------------------------------
+    // 4. Gallery Lightbox 圖片放大
+    // -----------------------------------------
+
+    const galleryItems =
+      document.querySelectorAll(".gallery-item");
+
+    const lightbox =
+      document.getElementById("lightbox");
+
+    const lightboxImage =
+      document.getElementById("lightboxImage");
+
+    const lightboxClose =
+      document.getElementById("lightboxClose");
+
+    galleryItems.forEach(item => {
+
+      item.addEventListener("click", () => {
+
+        const imagePath = item.dataset.image;
+
+        lightboxImage.src = imagePath;
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+        lightboxClose.focus();
+
+      });
+
+    });
+
+
+    // 關閉圖片視窗
+    function closeLightbox() {
+
+      lightbox.classList.remove("active");
+
+      lightboxImage.src = "";
+
+      document.body.style.overflow = "";
+
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    // 點擊背景關閉
+    lightbox.addEventListener("click", (event) => {
+
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+
+    });
+
+    // ESC 關閉
+    document.addEventListener("keydown", (event) => {
+
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
+    });
+
+
+    // -----------------------------------------
+    // 5. 聯絡表單
+    // -----------------------------------------
+
+    const contactForm =
+      document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", (event) => {
+
+      event.preventDefault();
+
+      // 修改成自己的電子郵件
+      const receiver = "yourname@email.com";
+
+      const name =
+        document.getElementById("senderName").value;
+
+      const email =
+        document.getElementById("senderEmail").value;
+
+      const subject =
+        document.getElementById("senderSubject").value
+        || "作品集網站聯絡訊息";
+
+      const message =
+        document.getElementById("senderMessage").value;
+
+      const body =
+        `姓名：${name}\n` +
+        `聯絡信箱：${email}\n\n` +
+        `訊息內容：\n${message}`;
+
+      const mailto =
+        `mailto:${receiver}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailto;
+
+    });
+
+  </script>
+
+</body>
+</html>
